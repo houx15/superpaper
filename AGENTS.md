@@ -1,25 +1,33 @@
-# Project Instructions
+# SuperPaper — Dissertation Superpowers
 
-> A skill set like superpowers, making writing papers easier
+## Contributing
 
-## Guidelines
+Skills are NOT prose — they shape agent behavior. Every change must be evaluated by testing with an actual agent.
 
-<!-- Add your project-specific instructions here -->
+### Before submitting changes
 
-## Shared Memory
+1. Read the full spec: `docs/SPEC.md`
+2. Test your skill change with at least one agent platform
+3. Verify the skill triggers correctly
+4. Check that the skill produces the expected outputs
 
-**Always write new instructions, rules, and memory to `AGENTS.md` only.**
+### Zero dependencies
 
-Never modify `CLAUDE.md` or `GEMINI.md` directly - they only import `AGENTS.md`.
-This ensures Claude Code, Codex CLI, and Gemini CLI share the same context consistently.
+This plugin has zero runtime dependencies. No npm packages, no external services. Hooks are portable bash/cmd. Keep it that way.
 
-## Project Structure
+### Skill format
 
-- `.claude/agents/` - Custom subagents for specialized tasks
-- `.claude/skills/` - Claude Code skills (slash commands)
-- `.claude/rules/` - Modular rules auto-loaded into context
-- `.codex/skills/` - Codex CLI skills
-- `.codex/prompts/` - Codex CLI custom slash commands
-- `.gemini/skills/` - Gemini CLI skills
-- `.gemini/commands/` - Gemini CLI custom slash commands (TOML)
-- `.mcp.json` - MCP server configuration
+Every skill uses YAML frontmatter + markdown body. The `description` field describes WHEN to use the skill, not HOW it works.
+
+### Domain boundaries
+
+SuperPaper is a project manager and writing assistant. It does NOT:
+- Perform deep literature research (delegates to Gemini/GPT Deep Research)
+- Write or run analysis code (delegates to coding agents)
+- Pretend to search databases
+
+It DOES:
+- Generate ready-to-copy prompts for delegated work
+- Process and organize results that come back
+- Track progress across sessions
+- Write and review prose
