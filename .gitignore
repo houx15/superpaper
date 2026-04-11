@@ -12,11 +12,17 @@ CLAUDE.local.md
 .codex/*
 !.codex/skills/
 !.codex/prompts/
+!.codex/INSTALL.md
 
 # Gemini CLI - local files (settings, tmp)
 .gemini/*
 !.gemini/skills/
 !.gemini/commands/
+
+# =============================================================================
+# REFERENCE REPOS (local development copies)
+# =============================================================================
+references/superpowers/
 
 # =============================================================================
 # SECRETS & ENVIRONMENT
