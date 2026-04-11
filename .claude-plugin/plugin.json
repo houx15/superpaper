@@ -1,0 +1,19 @@
+{
+  "name": "superpaper",
+  "description": "Dissertation superpowers: project management, research facilitation, writing assistance, and quality assurance for academic papers",
+  "version": "0.1.0",
+  "author": {
+    "name": "houyuxin"
+  },
+  "homepage": "https://github.com/houyuxin/superpaper",
+  "repository": "https://github.com/houyuxin/superpaper",
+  "license": "MIT",
+  "keywords": [
+    "dissertation",
+    "academic-writing",
+    "research",
+    "paper",
+    "skills",
+    "project-management"
+  ]
+}
