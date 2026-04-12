@@ -322,6 +322,9 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Exported drafts (regenerate with export skill)
+export/
 ```
 
 ---

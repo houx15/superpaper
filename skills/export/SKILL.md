@@ -13,6 +13,15 @@ description: Use when preparing the final submission document — merges all cha
 
 ## Procedure
 
+### 0. Ask export mode
+
+Before doing anything else, ask the user:
+
+> "Is this export for **advisor review** (include all chapters with placeholders for missing ones) or for **submission** (only include chapters with substantive content)?"
+
+- **Review mode**: include all chapters; insert `[Chapter N: <title> — draft pending]` for empty chapters
+- **Submission mode**: skip chapters with no substantive draft content; only include chapters with actual prose
+
 ### 1. Pre-export check: warn about remaining markers
 
 Before merging anything, scan all `writings/ch*/draft.md` files for unfilled markers:
@@ -58,8 +67,10 @@ List all `writings/ch*/` directories and sort them alphanumerically:
 `ch01`, `ch02`, `ch03`, ... (zero-padded, so natural sort is correct order).
 
 For each chapter directory in order:
-- Read `writings/<ch>/draft.md` (or the tagged version if applicable)
-- Skip any directory that has no `draft.md` and note the omission
+1. Check if `writings/<ch>/draft.md` exists
+2. Check if `writings/<ch>/draft.md` has non-trivial content (more than just a header placeholder — at least one paragraph of prose)
+3. If empty or placeholder-only: insert `[Chapter N: <title> — draft pending]` marker in the merged document with a note that the chapter exists but has no draft content yet
+4. If substantial content: include it
 
 ### 4. Assemble front matter
 
@@ -127,6 +138,8 @@ Between chapters, insert a horizontal rule (`---`) and ensure headings are renum
 Ask the user which output format they need (or check `CLAUDE.md` for a default):
 
 #### Option A: Single merged markdown file
+
+Create `export/` directory if it doesn't exist: `mkdir -p export/`
 
 Write the merged document to `export/manuscript-<date>.md`.
 
