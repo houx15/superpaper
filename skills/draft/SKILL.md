@@ -47,7 +47,8 @@ For each section in scope:
 
 - Write prose following the argument structure in outline.md
 - Follow `meta/style/style-guide.md` strictly — match tone, sentence length, hedging style, and citation format from the user's own samples
-- Use references from resources.md; insert inline citations by citekey (e.g., `(bail2018)`)
+- Use references from resources.md; insert inline citations by citekey using square brackets: `[bail2018]`
+- **Write in-text citations as `[citekey]` (square brackets, not parentheses).** Example: 'Exposure to opposing views increases polarization [bail2018].'
 - Integrate data and figures from results summaries where appropriate
 
 #### Marker conventions

@@ -42,7 +42,8 @@ Read in this order:
 
 - Are empirical claims backed by citations?
 - Are there unfilled `[CITE]` markers remaining?
-- Do cited citekeys (e.g., `bail2018`) exist as directories in `references/literature/`?
+- Do cited citekeys in `[citekey]` format (e.g., `[bail2018]`) exist as directories in `references/literature/`?
+- Are in-text citations written as `[citekey]` (square brackets)? Flag any citations written as `(citekey)` or `@citekey` as format errors.
 - Are there citations that look fabricated or inconsistent with available literature?
 
 #### Check 3: Cross-chapter consistency

@@ -27,7 +27,7 @@ Check that `writings/` exists in the current working directory. If not, stop:
 Search all `writings/` files for unfilled placeholder markers:
 
 - `[TODO]` — planned content not yet written
-- `[CITE]` — citation needed but not yet filled in
+- `[CITE]` — citation needed but not yet filled in (two subtypes — see below)
 - `[DATA]` — data reference or figure not yet inserted
 
 For each marker found, record:

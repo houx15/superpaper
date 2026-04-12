@@ -83,7 +83,7 @@ Gather the following, in order:
 
 Read the configured citation style from `CLAUDE.md` (e.g., `Citation style: GB/T 7714` or `APA`).
 
-For each citekey found in the chapter text (e.g., `@bail2018` or `[bail2018]`):
+For each citekey found in the chapter text in `[citekey]` format (e.g., `[bail2018]`):
 
 1. Look up `references/literature/<citekey>/summary.md` or `references/literature/<citekey>/notes.md`
 2. Extract author, year, title, journal/publisher information

@@ -65,8 +65,8 @@ Create `writings/<ch>/outline.md` with the following structure:
 **Claim:** [What this section argues — one sentence]
 
 **Evidence:**
-- [citekey]: [specific finding or argument that supports the claim]
-- [citekey]: [specific finding or argument]
+- `[citekey]`: [specific finding or argument that supports the claim]
+- `[citekey]`: [specific finding or argument]
 
 **Logic to Section 2:** [How this section's conclusion sets up the next section]
 
@@ -79,8 +79,8 @@ Create `writings/<ch>/outline.md` with the following structure:
 **Claim:** [What this section argues]
 
 **Evidence:**
-- [citekey]: [specific finding]
-- [citekey]: [specific finding]
+- `[citekey]`: [specific finding]
+- `[citekey]`: [specific finding]
 
 **Logic to Section 3:** [Connection to next section]
 
