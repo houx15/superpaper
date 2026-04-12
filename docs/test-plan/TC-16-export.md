@@ -1,10 +1,10 @@
 # TC-16: export — Combine chapters into a single review document
 
 ## Scenario
-- At least 2 chapters have draft content in their `draft.md` files (chapter 1 introduction stub, chapter 2 section 2.1 draft)
+- Only ch02 has draft content after TC-11 (section 2.1 draft); all other chapters (ch01, ch03–ch07) have empty placeholder draft.md files created by init
 - `references/literature/` contains bail2018, sunstein2017, zhangwei2021
 - Citation style is GB/T 7714 (set in CLAUDE.md)
-- Remaining chapters have outlines but no draft prose
+- ch02 has an outline and section 2.1 draft; ch01 and ch03–ch07 have empty draft.md placeholders (and ch02 has an outline, others may not)
 - User says: "Combine my chapters into a single document for review."
 
 ## Expected Behavior

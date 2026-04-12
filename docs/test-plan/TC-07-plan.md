@@ -3,7 +3,7 @@
 ## Scenario
 - Project has been initialized and literature ingested (TC-05 state)
 - Style guide exists (TC-06 state)
-- 6 chapters are planned: introduction, literature review, theoretical framework, data & methods, analysis & findings, conclusion
+- Has 7 chapters (matches the chapter structure created by the init skill's default social science template): introduction, literature review, theoretical framework, data & methods, analysis & findings, discussion, conclusion
 - User says: "My dissertation defense is in June 2027. I need a timeline."
 
 ## Expected Behavior
