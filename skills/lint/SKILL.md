@@ -1,6 +1,6 @@
 ---
 name: superpaper-lint
-description: Use when auditing the manuscript for quality issues — scans all writings/ for unfilled markers, cross-chapter contradictions, stale references, orphaned citations, and style drift, then produces a prioritized audit report
+description: Use when auditing the manuscript for quality issues — scans writings/*/draft.md for unfilled markers, cross-chapter contradictions, stale references, orphaned citations, and style drift, then produces a prioritized audit report
 ---
 
 # Lint
@@ -24,17 +24,30 @@ Check that `writings/` exists in the current working directory. If not, stop:
 
 ### 2. Scan for unfilled markers
 
-Search all `writings/` files for unfilled placeholder markers:
+Search only `writings/*/draft.md` files for unfilled placeholder markers. Do NOT scan `outline.md`, `status.md`, or `resources.md` — those files contain planning notes that are a normal part of the workflow, not manuscript issues.
 
-- `[TODO]` — planned content not yet written
-- `[CITE]` — citation needed but not yet filled in (two subtypes — see below)
+**Outline files and status files have their own `[TODO]` markers that are part of normal planning — these are NOT manuscript issues and should not be flagged by lint.**
+
+Marker types to scan for:
+- `[TODO]` — planned content not yet written in the draft
+- `[CITE]` — citation needed (two subtypes; see below)
 - `[DATA]` — data reference or figure not yet inserted
+
+#### [CITE] marker subtypes
+
+The lint skill distinguishes between two kinds of `[CITE]` markers:
+
+1. **Resolvable `[CITE: citekey]`** — contains a specific citekey (e.g., `[CITE: bail2018]`). Check whether `references/literature/<citekey>/` exists. If it does, the citation can be filled in. If it does not, flag as Critical: missing reference.
+
+2. **Unresolvable `[CITE: description]`** — contains a descriptive note instead of a citekey (e.g., `[CITE: need a meta-analysis showing filter bubble effects are exaggerated]`). These cannot be automatically resolved — flag as Warning: unresolved placeholder citation. The user must find the source and replace the description with a citekey.
+
+Report these under separate subcategories in the audit report.
 
 For each marker found, record:
 - File path (e.g., `writings/ch02-lit-review/draft.md`)
 - Line number and surrounding context (one line before and after)
 
-Count totals: N `[TODO]`, M `[CITE]`, P `[DATA]`.
+Count totals: N `[TODO]`, M `[CITE]` (M1 resolvable + M2 unresolvable), P `[DATA]`.
 
 ### 3. Check cross-chapter contradictions
 
@@ -101,7 +114,8 @@ Present a structured **Audit Report**:
 | Category              | Count |
 |-----------------------|-------|
 | [TODO] markers        | N     |
-| [CITE] markers        | M     |
+| [CITE] resolvable     | M1    |
+| [CITE] unresolvable   | M2    |
 | [DATA] markers        | P     |
 | Contradictions        | Q     |
 | Stale references      | R     |
@@ -169,7 +183,7 @@ After the report, suggest appropriate skills:
 
 ## Inputs
 
-- All `writings/ch*/draft.md` files — scanned for markers, contradictions, style drift
+- `writings/*/draft.md` files only — scanned for markers, contradictions, style drift (outline.md, status.md, resources.md are excluded)
 - All `writings/ch*/resources.md` files — scanned for citekeys (stale reference check)
 - All `references/literature/` directories — compared against resources.md (stale + orphan checks)
 - `meta/style/style-guide.md` — used for style drift check (skipped if absent)
@@ -183,7 +197,7 @@ After the report, suggest appropriate skills:
 ## Notes
 
 - This skill does NOT fix issues — it reports them for the user to address
-- If `writings/` is empty or has no draft.md files, report that and stop
+- If `writings/` is empty or has no draft.md files with content, report that and stop
 - Contradiction detection is heuristic — flag suspected contradictions, not certainties; the user confirms
 - Style drift detection is approximate — flag obvious deviations, not every stylistic choice
 - Run lint periodically, not just before submission; catching contradictions early saves significant revision effort
