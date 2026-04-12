@@ -16,6 +16,20 @@ description: Use when formal confirmatory analysis is needed — generates a rig
 
 SuperPaper does NOT run code itself. This skill generates a formal analysis spec and a ready-to-copy prompt for a coding agent (Claude Code, Codex, or Cursor). The coding agent does the actual analysis.
 
+## Step 0: STOP AND ASK
+
+Before generating any output, you MUST confirm the following. If the answers are already clear from the user's triggering message, verify with a single confirmation question. If any are unclear, ASK BEFORE PROCEEDING. Do not embed these as "clarifying questions" in the output document — ask them conversationally first.
+
+**Mandatory confirmations:**
+- Unit of analysis (user-wave, user, post, etc.)
+- Operationalization of key variables (how is the DV measured? IV?)
+- Available control variables
+- Panel structure (number of waves, gaps between waves)
+
+Before asking the user for dataset description, check `references/results/` for existing data-explore specs to avoid redundant questioning.
+
+Only proceed to the next steps once these are confirmed.
+
 ### 1. Gather inputs
 
 Ask the user for:

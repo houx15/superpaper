@@ -16,6 +16,18 @@ description: Use when a new dataset arrives and you need to understand it before
 
 SuperPaper does NOT run code itself. This skill generates a spec and a ready-to-copy prompt for a coding agent (Claude Code, Codex, or Cursor). The coding agent does the actual exploration.
 
+## Step 0: STOP AND ASK
+
+Before generating any output, you MUST confirm the following. If the answers are already clear from the user's triggering message, verify with a single confirmation question. If any are unclear, ASK BEFORE PROCEEDING. Do not embed these as "clarifying questions" in the output document — ask them conversationally first.
+
+**Mandatory confirmations:**
+- Dataset format (CSV, Parquet, JSON, etc.) and location
+- Key variables and their types
+- Panel vs. cross-sectional (can user_id be linked across observations/waves?)
+- Definition of the population of interest (e.g., what counts as "political topic")
+
+Only proceed to the next steps once these are confirmed.
+
 ### 1. Gather inputs
 
 Ask the user for:

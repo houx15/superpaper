@@ -14,6 +14,17 @@ description: Use when a chapter outline is ready and it's time to write or updat
 
 ## Procedure
 
+## Step 0: STOP AND ASK
+
+Before generating any output, you MUST confirm the following. If the answers are already clear from the user's triggering message, verify with a single confirmation question. If any are unclear, ASK BEFORE PROCEEDING. Do not embed these as "clarifying questions" in the output document — ask them conversationally first.
+
+**Mandatory confirmations:**
+- Target scope: single section or full chapter?
+- If single section: which section specifically?
+- Has the user made manual edits to draft.md since last run? (If yes, read them first to preserve)
+
+Only proceed to the next steps once these are confirmed.
+
 ### 1. Identify the chapter
 
 Ask (or infer from context): which chapter? (`writings/<ch>/`)

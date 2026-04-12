@@ -14,6 +14,18 @@ description: Use when the user wants to create or update a project timeline — 
 
 ## Procedure
 
+## Step 0: STOP AND ASK
+
+Before generating any output, you MUST confirm the following. If the answers are already clear from the user's triggering message, verify with a single confirmation question. If any are unclear, ASK BEFORE PROCEEDING. Do not embed these as "clarifying questions" in the output document — ask them conversationally first.
+
+**Mandatory confirmations:**
+- Specific defense date (not just month — e.g., "June 15, 2027", not "June 2027")
+- Submission deadline (often 2–8 weeks before defense at Chinese universities — do not assume)
+- Any intermediate milestones: **proposal defense (开题报告 — required at most Chinese universities before empirical work)**, advisor review deadlines, committee draft submissions
+- Current chapter status (cross-check with progress.md if it exists)
+
+Only proceed to the next steps once these are confirmed.
+
 ### 1. Gather inputs
 
 Read the following if they exist:
