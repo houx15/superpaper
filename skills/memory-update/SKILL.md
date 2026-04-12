@@ -74,6 +74,21 @@ If `writings/<ch>/status.md` does not exist and chapter work was done, create it
 YYYY-MM-DD by memory-update
 ```
 
+### 4b. Mark completed tasks as [DONE]
+
+If the user completed tasks from `meta/tasks/` during the session, mark those task files as `[DONE]`:
+
+- Add `status: done` frontmatter to the task file, or rename it with a `-done` suffix
+- This prevents stale tasks from appearing in every future checkin briefing
+
+Example: add to top of the task file:
+```
+---
+status: done
+completed: YYYY-MM-DD
+---
+```
+
 ### 5. Confirm what was written
 
 Report back to the user:

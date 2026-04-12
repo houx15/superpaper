@@ -30,7 +30,7 @@ Read each of these files, noting what is present:
 1. `meta/memory.md` — recent decisions, current focus, open questions, key insights, next session plan
 2. `meta/progress.md` — overall chapter status overview
 3. Scan `writings/*/status.md` — per-chapter section states, blockers, last updated dates
-4. Check `meta/tasks/` — any pending AI-generated task suggestions. If `meta/tasks/` is empty or doesn't exist, skip this step silently — don't include it in the briefing.
+4. Check `meta/tasks/` — any pending AI-generated task suggestions. Only surface tasks marked as `[PENDING]` or without a status header. Ignore files marked `[DONE]` or `[ARCHIVED]`. If `meta/tasks/` is empty or has no pending tasks, skip this step silently — don't include it in the briefing.
 
 ### 3. Synthesize a Session Briefing
 

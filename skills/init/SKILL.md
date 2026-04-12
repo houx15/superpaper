@@ -281,6 +281,7 @@ Before any task, check for a matching skill.
 - Respect human edits. Never overwrite without asking.
 - Follow meta/style/style-guide.md — extracted from sample paragraphs/chapters you provide.
 - Shorter is better.
+- Task files in `meta/tasks/` should have a status header: `status: pending | in-progress | done`. Stale done tasks can be archived to `meta/tasks/archive/`.
 
 ## Boundaries
 - Do not fabricate data, results, or citations
