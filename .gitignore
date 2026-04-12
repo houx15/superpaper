@@ -28,6 +28,7 @@ references/superpowers/
 # TEST DISSERTATION (local testing sandbox with its own git repo)
 # =============================================================================
 test-dissertation/
+test-dissertation-r4/
 
 # =============================================================================
 # SECRETS & ENVIRONMENT
