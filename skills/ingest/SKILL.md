@@ -29,6 +29,9 @@ Examine what the user has provided:
 | Image files (`.png`, `.jpg`, `.pdf` of figures) | Result figures |
 | Plain text excerpts from papers | Copied text / quotes |
 | Markdown with analysis descriptions | Result notes |
+| User provides author/title/year in prose form, no structured data, no file attachment | Plain text paper description |
+
+**Plain text paper description** handling: parse the user's text for author/title/year/venue. Ask for any missing fields. Confirm the citekey — use user-provided citekey if given (e.g., "here's bail2018..."), else suggest `authorYEAR` format.
 
 If the type is ambiguous, ask the user: "Is this literature notes, a Zotero export, result figures, or something else?"
 
@@ -36,15 +39,46 @@ If the type is ambiguous, ask the user: "Is this literature notes, a Zotero expo
 
 For Zotero CSL-JSON, BetterBibTeX, or BibTeX:
 
-1. **Extract the citekey** — use the `id` or `citekey` field from the JSON, or construct it from the BibTeX key. Follow the pattern `authorYEAR` (e.g., `bail2018`).
+1. **Extract the citekey** — use the `id` or `citekey` field from the JSON, or construct it from the BibTeX key. Follow the pattern `authorYEAR` (e.g., `bail2018`). If the user's input already includes an explicit citekey (e.g., "here's bail2018..."), use it as-is. Don't try to re-generate a citekey from the author/year if the user provided one.
 2. **Create the directory** `references/literature/<citekey>/`
 3. **Create `references/literature/<citekey>/notes.md`** — a blank reading notes file with the paper's title, authors, year, and journal as a header. Leave space for the user to add their own notes.
-4. **Create `references/literature/<citekey>/summary.md`** — extract and structure the key information from the export:
-   - Full citation (authors, year, title, journal/publisher, DOI if present)
-   - Abstract (if present in export)
-   - Main argument or finding
-   - Key concepts or methods
-   - Relevance notes (leave as `[TODO: add relevance to your research]` if not obvious)
+4. **Create `references/literature/<citekey>/summary.md`** — follow this template exactly to ensure consistency across all papers in the project:
+
+```markdown
+# <Paper Title>
+
+**Citekey:** <citekey>
+**Authors:** <authors>
+**Year:** <year>
+**Venue:** <journal/publisher>
+**Type:** <empirical / theoretical / methodological / review>
+
+## One-line summary
+<single sentence capturing the main point>
+
+## Main argument
+<2-3 sentences on the central claim>
+
+## Key findings
+- <finding 1>
+- <finding 2>
+- <finding 3>
+
+## Methodology
+<brief description, if empirical>
+
+## Relevance to this dissertation
+<why this paper matters for our project, which sections it supports>
+
+## Limitations / caveats
+<what the paper doesn't do, important limitations>
+
+## Connected work
+- [[citekey1]] — <how it connects>
+- [[citekey2]] — <how it connects>
+```
+
+Fill in what is known from the export/input. Leave fields as `[TODO]` if information is not available rather than fabricating.
 5. **Create `references/literature/<citekey>/citations.md`** — a template for key quotes:
    ```markdown
    # Key Citations — <citekey>
@@ -87,11 +121,12 @@ For result figures or analysis output:
 
 ### 4. Update resources.md
 
-If the input can be associated with a specific chapter:
+If the input can be associated with specific chapter(s):
 
-- Ask the user: "Which chapter does this relate to?" (or infer from context)
-- Add the citekey or result key to `writings/<ch>/resources.md`
-- If `resources.md` does not exist, create it with the new entry
+- Ask the user: "Which chapter(s) does this relate to?" (or infer from context)
+- A reference can be attributed to multiple chapters. Accept comma-separated lists and update `resources.md` for each relevant chapter.
+- Add the citekey or result key to `writings/<ch>/resources.md` for each applicable chapter
+- If `resources.md` does not exist for a chapter, create it with the new entry
 
 Format for literature in resources.md:
 ```markdown
@@ -145,6 +180,7 @@ Next: Open notes.md to add your reading notes, or use superpaper-research to fin
 
 - Auto-detect citekey from Zotero export `id` or `citekey` field. Do not invent citekeys — ask if unclear.
 - Citekeys follow `authorYEAR` format to match Zotero BetterBibTeX defaults (e.g., `bail2018`, `zhangwei2021`)
+- **Chinese author citekeys:** Use pinyin for Chinese family names. For single-character family names (张), use `zhang`. For author 张伟 → `zhangwei2021`. For author 王小明 → `wangxiaoming2023`. If user provides a citekey directly, use it as-is.
 - Never overwrite existing `notes.md` content — if the file already exists, append or ask
 - PDFs are gitignored — note their local path in summary.md but do not add them to git
 - If the user provides multiple items at once, process each one in sequence

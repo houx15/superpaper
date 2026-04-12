@@ -31,6 +31,7 @@ Interactive setup — ask these questions one at a time before creating any file
    - Social science: Introduction, Literature Review, Theoretical Framework, Research Design, Findings, Discussion, Conclusion
    - STEM: Introduction, Literature Review, Methodology, Results, Discussion, Conclusion
    - Custom: user defines their own chapter names
+5. **University?** (for dissertation formatting and context) — optional, user can skip
 
 Once answers are collected, scaffold the full project structure:
 
@@ -134,6 +135,40 @@ Project just initialized: <title>
 <date> by init
 ```
 
+6b. Generate `writings/ch0N-<name>/outline.md` for each chapter as an empty placeholder:
+
+```markdown
+# Chapter N: <Chapter Name>
+
+## Outline
+
+*To be drafted. Run `superpaper-outline` to plan this chapter.*
+```
+
+6c. Generate `writings/ch0N-<name>/draft.md` for each chapter as an empty placeholder:
+
+```markdown
+# Chapter N: <Chapter Name>
+
+## Draft
+
+*Not yet started. Complete the outline first, then run `superpaper-draft`.*
+```
+
+6d. Generate `writings/ch0N-<name>/resources.md` for each chapter as an empty placeholder:
+
+```markdown
+# Chapter N: <Chapter Name> — Resources
+
+## Literature
+
+*No references yet. Run `superpaper-ingest` to add literature.*
+
+## Results
+
+*No analysis results yet.*
+```
+
 7. Generate `CLAUDE.md` with full project settings (see template below).
 
 8. Generate `AGENTS.md` referencing the same project settings and skill mapping as CLAUDE.md.
@@ -144,8 +179,12 @@ Project just initialized: <title>
 
 11. Run:
 ```bash
-git init && git add . && git commit -m "init: <title>"
+# If git not already initialized, run git init first
+git init   # safe to run even if already initialized (no-op)
+git add .
+git commit -m "init: <title>"
 ```
+Note: Check if `.git/` already exists. If so, skip `git init` to avoid confusing output — run `git add . && git commit -m "init: <title>"` directly.
 
 12. Print next steps:
 > Project scaffolded. Run `checkin` to start your first session, or `brainstorm` to explore research directions.
@@ -205,7 +244,7 @@ Generate this in the user's project root:
 ## Project Settings
 - Language: <language>
 - Citation style: <citation style>
-- University: (ask user, or leave blank)
+- University: <from question 5, or blank if user skipped>
 
 ## Skills
 This project uses superpaper.

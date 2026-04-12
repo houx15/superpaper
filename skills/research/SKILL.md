@@ -26,14 +26,12 @@ If not already clear, ask:
 - Are you looking for theoretical foundations, empirical studies, or both?
 - Language preference: do you need Chinese-language literature (CNKI, CSSCI)?
 
-### Step 2 — Choose a path
+### Step 2 — Generate both paths
 
-Ask the user which mode they prefer:
+By default, generate both Path A and Path B in one response. Present both paths simultaneously — the user may want to delegate some searches (Path A) while doing others manually (Path B). Do not require the user to choose first.
 
-- **Path A: Delegated Deep Research** — generate a ready-to-copy prompt for Gemini or GPT Deep Research. Faster, broader synthesis, good first pass.
-- **Path B: Manual Search Kit** — generate keywords and database recommendations the user searches themselves. More control, better for niche topics.
-
-They can do both — Path A for a broad sweep, then Path B to fill gaps.
+- **Path A: Delegated Deep Research** — ready-to-copy prompt for Gemini or GPT Deep Research. Faster, broader synthesis, good first pass.
+- **Path B: Manual Search Kit** — keywords and database recommendations the user searches themselves. More control, better for niche topics.
 
 ### Step 3A — Path A: Delegated Deep Research
 
@@ -79,9 +77,11 @@ Suggested journals: [top journals for this topic and field]
 
 Filter criteria:
   peer-reviewed only
-  citation count > [N — suggest based on field norms]
+  citation count > 50 for international journals, > 10 for Chinese journals (sociology defaults — adjust for your field)
   publication year: [suggest range based on topic]
 ```
+
+**Warning:** Only suggest authors you are confident exist in this field. If you're not sure who the active researchers are, leave this field with a note like '[consult advisor for key authors in this subfield]' rather than guessing. Do NOT fabricate author names.
 
 Tell the user: "When you have results, run `ingest` to process them into the project."
 

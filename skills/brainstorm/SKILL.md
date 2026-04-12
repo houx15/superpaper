@@ -20,7 +20,9 @@ This skill is conversational. Do not generate a list of ideas immediately. Ask f
 
 ### Step 1 — Understand interests and context
 
-Ask the user (one or two questions at a time, not a wall of questions):
+If the user has already stated their research area in the triggering message (e.g., "I want to explore X"), treat that as the answer to step 1 and proceed directly to step 2 (data/methods/feasibility questions). Don't waste a turn asking them to restate what they already said.
+
+Otherwise, ask the user (one or two questions at a time, not a wall of questions):
 
 - What broad field or subfield are you working in?
 - What topics or puzzles have you found most interesting recently?
@@ -99,3 +101,4 @@ Optional (if project already exists):
 - If `meta/memory.md` exists, read it first — the user may have made prior direction decisions that should not be ignored.
 - After brainstorming, the natural next step is `research` (to find literature on the chosen direction) or `ingest` (if the user already has papers).
 - If the user is mid-project and considering a pivot, acknowledge the cost of pivoting before generating alternatives.
+- **Never fabricate citations or paper titles during brainstorming.** If you reference a paper or author, only do so if you're confident it exists. Use general phrasing like "some research suggests..." or "similar to work on X" instead of naming papers unless you're sure.

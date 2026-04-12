@@ -15,7 +15,7 @@ description: Use at the start of every session in a dissertation project — res
 
 ### 1. Check project exists
 
-Look for `meta/memory.md` in the current working directory.
+Check if `meta/memory.md` exists — this is the canonical signal that superpaper has been initialized here. CLAUDE.md alone is not sufficient (many projects have CLAUDE.md without being superpaper projects).
 
 If `meta/memory.md` does not exist, stop and tell the user:
 
@@ -23,14 +23,14 @@ If `meta/memory.md` does not exist, stop and tell the user:
 
 Do not proceed further if no project is found.
 
-### 2. Read context (in this order)
+### ### 2. Read context (in this order)
 
 Read each of these files, noting what is present:
 
 1. `meta/memory.md` — recent decisions, current focus, open questions, key insights, next session plan
 2. `meta/progress.md` — overall chapter status overview
 3. Scan `writings/*/status.md` — per-chapter section states, blockers, last updated dates
-4. Check `meta/tasks/` — any pending AI-generated task suggestions
+4. Check `meta/tasks/` — any pending AI-generated task suggestions. If `meta/tasks/` is empty or doesn't exist, skip this step silently — don't include it in the briefing.
 
 ### 3. Synthesize a Session Briefing
 
@@ -60,6 +60,8 @@ Present a concise status report:
 ```
 
 Keep the briefing concise — this is orientation, not a verbose dump of all files.
+
+**Omit sections from the briefing that have no content.** Don't show empty headers like 'Open Questions:' when there are no open questions. For a freshly-initialized project, the briefing can be as short as 2-3 sentences.
 
 ### 4. Suggest next steps
 
