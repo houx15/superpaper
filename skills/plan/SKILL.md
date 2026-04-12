@@ -144,3 +144,5 @@ Present a brief summary of the plan to the user:
 - Revisit the plan when progress.md shows chapters are behind or ahead of schedule
 - University submission dates are hard deadlines; defense dates may have more flexibility
 - If the user does not know their deadlines yet, help them estimate based on typical dissertation timelines
+
+**Chinese university context:** Most Chinese PhD programs require a proposal defense (开题报告 / kaiti baogao) before significant empirical work. This typically happens 3–6 months into the PhD and must be on the timeline. Also common: midterm evaluation (中期考核), pre-defense review (预答辩), and formal defense (正式答辩). For international/US programs, these may be called: prospectus defense, qualifying exams, committee meetings, defense.

@@ -63,6 +63,12 @@ Present in this order:
 7. **Subgroup comparisons** (if applicable) — group means, variance by key categorical variable
 8. **Data quality flags** — duplicate rows, impossible values, inconsistent coding
 
+**Optional: Network structure (if dataset includes user-to-user relationships or repost chains):**
+- Visualize the repost/interaction network
+- Compute basic network metrics (degree distribution, clustering coefficient)
+- Community detection (Louvain, Leiden)
+- Tools: Python `networkx`, R `igraph`
+
 #### Expected Output Format
 - Figures saved as PNG/PDF (one file per chart or combined PDF report)
 - Summary statistics table (CSV or markdown)
@@ -88,7 +94,11 @@ Notes:
 - Include a brief interpretation comment with each figure
 ```
 
-Fill in the bracketed fields based on what the user told you. Choose `<key>` as a short slug for this dataset/analysis (e.g., `weibo-panel-2023`).
+Fill in the bracketed fields based on what the user told you. When choosing a `<key>` slug for the results directory, use: lowercase, hyphenated, format `<topic>-<type>[-<year>]`. Examples: `weibo-eda-2023`, `polarization-model`, `sentiment-baseline`.
+
+### 3b. Save the spec
+
+Save this spec to `references/results/<key>/spec.md` before handing off to the coding agent. This records what was asked, enabling reproducibility if the coding agent is re-run or results change.
 
 ### 4. Set expectations and hand off
 

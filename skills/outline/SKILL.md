@@ -16,7 +16,9 @@ description: Use when starting or rethinking a chapter — builds an argument-ch
 
 ### 1. Gather inputs
 
-Ask the user for:
+If chapter topic and slot are already clear from the user's triggering message (e.g., "outline chapter 2 — my literature review"), skip asking them to restate what they just said and proceed directly to loading resources.
+
+Otherwise, ask the user for:
 
 1. **Chapter topic** — the specific question or argument this chapter addresses
 2. **Chapter slot** — which chapter number / folder (e.g., `writings/ch02-theory/`)
@@ -112,7 +114,26 @@ For any section where evidence is thin or missing:
 - Do NOT invent claims that aren't supported — leave the section skeleton with TODO markers
 - Suggest running `research` if a gap is significant
 
-### 6. Confirm and suggest next steps
+### 6. Update writings/<ch>/status.md
+
+Update `writings/<ch>/status.md` to mark the chapter as `[OUTLINED]` and list the sections now planned:
+
+```markdown
+# <Chapter Name> Status
+
+## Sections
+- <section 1>: [OUTLINED] — ready to draft
+- <section 2>: [OUTLINED] — ready to draft
+- <section N>: [TODO: need more literature] — gap identified, resolve before drafting
+
+## Blockers
+[Any gaps from Evidence Gaps section that block drafting]
+
+## Last Updated
+YYYY-MM-DD by outline
+```
+
+### 7. Confirm and suggest next steps
 
 After writing the outline, tell the user:
 
@@ -148,4 +169,4 @@ After writing the outline, tell the user:
 - Transition notes between sections are seeds for the actual transition sentences in the draft — they save significant time in `draft`
 - If `resources.md` is empty or missing, prompt the user to run `ingest` or `research` before outlining — a section-less outline is rarely worth writing
 - The `draft` skill reads `outline.md` directly — keep section headers consistent with the structure expected by `draft`
-- After running `outline`, update `writings/<ch>/status.md` to reflect that the chapter is in `[OUTLINED]` state
+- Step 6 (Update status.md) is a required numbered step — do not skip it

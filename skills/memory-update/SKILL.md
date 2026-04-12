@@ -74,6 +74,14 @@ If `writings/<ch>/status.md` does not exist and chapter work was done, create it
 YYYY-MM-DD by memory-update
 ```
 
+### 4a. Update milestones.md
+
+If `meta/milestones.md` exists and any milestones were reached during this session, check them off in milestones.md. Add a timestamp next to completed milestones:
+
+```markdown
+| First draft complete | 2026-04-11 | [x] ✓ completed 2026-04-11 |
+```
+
 ### 4b. Mark completed tasks as [DONE]
 
 If the user completed tasks from `meta/tasks/` during the session, mark those task files as `[DONE]`:

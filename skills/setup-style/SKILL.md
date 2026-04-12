@@ -47,6 +47,14 @@ For each sample, examine the following dimensions:
 - **Preferred abstractions**: Does the author favor latinate abstractions ("utilization") or plain words ("use")?
 - **Register consistency**: Does vocabulary stay in one register or shift?
 
+#### Paragraph Template
+
+**Paragraph template** means a fill-in-the-blank model paragraph, not just a structural description. Example:
+```
+本文认为___[核心立场]___。既有研究表明___[证据1]___（[citekey]）；___[证据2]___（[citekey]）。然而，___[复杂化/限制]___。因此，___[推论或研究问题]___。
+```
+Provide at least one such template in the style guide, derived from an actual sample paragraph.
+
 #### Argumentation Style
 - **Directness**: Does the author state claims directly before evidence, or build up to a conclusion?
 - **Hedging phrases**: Specific phrases used (e.g., "suggests", "indicates", "it is possible that")
@@ -104,6 +112,9 @@ Date: [today]
 ## Paragraph Patterns
 - [Concrete pattern 1 with example]
 - [Concrete pattern 2 with example]
+
+## Paragraph Template
+[Fill-in-the-blank model paragraph derived from sample text. E.g.: "___[立场声明]___，既有研究表明___[证据]___（[citekey]），然而，___[转折/限制]___，因此___[推论]___。"]
 
 ## Vocabulary
 - [Concrete pattern 1 with example]
