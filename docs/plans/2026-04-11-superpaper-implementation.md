@@ -124,10 +124,10 @@ git commit -m "init: package.json and LICENSE"
   "description": "Dissertation superpowers: project management, research facilitation, writing assistance, and quality assurance for academic papers",
   "version": "0.1.0",
   "author": {
-    "name": "houyuxin"
+    "name": "houx15"
   },
-  "homepage": "https://github.com/houyuxin/superpaper",
-  "repository": "https://github.com/houyuxin/superpaper",
+  "homepage": "https://github.com/houx15/superpaper",
+  "repository": "https://github.com/houx15/superpaper",
   "license": "MIT",
   "keywords": [
     "dissertation",
@@ -148,10 +148,10 @@ git commit -m "init: package.json and LICENSE"
   "description": "Dissertation superpowers: project management, research facilitation, writing assistance, and quality assurance for academic papers",
   "version": "0.1.0",
   "author": {
-    "name": "houyuxin"
+    "name": "houx15"
   },
-  "homepage": "https://github.com/houyuxin/superpaper",
-  "repository": "https://github.com/houyuxin/superpaper",
+  "homepage": "https://github.com/houx15/superpaper",
+  "repository": "https://github.com/houx15/superpaper",
   "license": "MIT",
   "keywords": [
     "dissertation",
@@ -434,7 +434,7 @@ Add superpaper to the `plugin` array in your `opencode.json`:
 
 ```json
 {
-  "plugin": ["superpaper@git+https://github.com/houyuxin/superpaper.git"]
+  "plugin": ["superpaper@git+https://github.com/houx15/superpaper.git"]
 }
 ```
 
@@ -485,7 +485,7 @@ git commit -m "init: OpenCode plugin and install instructions"
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/houyuxin/superpaper.git ~/.codex/superpaper
+   git clone https://github.com/houx15/superpaper.git ~/.codex/superpaper
    ```
 
 2. **Create the skills symlink:**
@@ -649,7 +649,7 @@ When superpaper skills reference Claude Code tools, use your native equivalents.
 ## Codex
 
 ```bash
-git clone https://github.com/houyuxin/superpaper.git ~/.codex/superpaper
+git clone https://github.com/houx15/superpaper.git ~/.codex/superpaper
 mkdir -p ~/.agents/skills
 ln -s ~/.codex/superpaper/skills ~/.agents/skills/superpaper
 ```
@@ -661,7 +661,7 @@ Restart Codex.
 Add to `opencode.json`:
 ```json
 {
-  "plugin": ["superpaper@git+https://github.com/houyuxin/superpaper.git"]
+  "plugin": ["superpaper@git+https://github.com/houx15/superpaper.git"]
 }
 ```
 
@@ -670,7 +670,7 @@ Restart OpenCode.
 ## Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/houyuxin/superpaper
+gemini extensions install https://github.com/houx15/superpaper
 ```
 
 ## Verify

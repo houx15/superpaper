@@ -6,7 +6,7 @@ Add superpaper to the `plugin` array in your `opencode.json`:
 
 ```json
 {
-  "plugin": ["superpaper@git+https://github.com/houyuxin/superpaper.git"]
+  "plugin": ["superpaper@git+https://github.com/houx15/superpaper.git"]
 }
 ```
 

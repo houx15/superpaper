@@ -4,7 +4,7 @@
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/houyuxin/superpaper.git ~/.codex/superpaper
+   git clone https://github.com/houx15/superpaper.git ~/.codex/superpaper
    ```
 
 2. **Create the skills symlink:**

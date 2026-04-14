@@ -2,14 +2,17 @@
 
 ## Claude Code (recommended)
 
-```bash
-/plugin install superpaper
+In Claude Code, add the marketplace then install the plugin:
+
+```
+/plugin marketplace add houx15/superpaper
+/plugin install superpaper@superpaper
 ```
 
 ## Codex
 
 ```bash
-git clone https://github.com/houyuxin/superpaper.git ~/.codex/superpaper
+git clone https://github.com/houx15/superpaper.git ~/.codex/superpaper
 mkdir -p ~/.agents/skills
 ln -s ~/.codex/superpaper/skills ~/.agents/skills/superpaper
 ```
@@ -21,7 +24,7 @@ Restart Codex.
 Add to `opencode.json`:
 ```json
 {
-  "plugin": ["superpaper@git+https://github.com/houyuxin/superpaper.git"]
+  "plugin": ["superpaper@git+https://github.com/houx15/superpaper.git"]
 }
 ```
 
@@ -30,7 +33,7 @@ Restart OpenCode.
 ## Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/houyuxin/superpaper
+gemini extensions install https://github.com/houx15/superpaper
 ```
 
 ## Verify

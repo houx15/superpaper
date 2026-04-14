@@ -1,0 +1,33 @@
+{
+  "name": "superpaper",
+  "owner": {
+    "name": "houx15"
+  },
+  "metadata": {
+    "description": "Dissertation superpowers marketplace",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "superpaper",
+      "source": "./",
+      "description": "Dissertation superpowers: project management, research facilitation, writing assistance, and quality assurance for academic papers",
+      "version": "0.1.0",
+      "author": {
+        "name": "houx15"
+      },
+      "homepage": "https://github.com/houx15/superpaper",
+      "repository": "https://github.com/houx15/superpaper",
+      "license": "MIT",
+      "category": "writing",
+      "keywords": [
+        "dissertation",
+        "academic-writing",
+        "research",
+        "paper",
+        "skills",
+        "project-management"
+      ]
+    }
+  ]
+}
